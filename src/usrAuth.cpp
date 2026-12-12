@@ -1,3 +1,3 @@
 #include "usrAuth.hpp"
 
-bool login_successful = false;
+bool LoginSuccess = false;

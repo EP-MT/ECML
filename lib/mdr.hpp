@@ -8,7 +8,7 @@ namespace fs = std::filesystem;
 
 class MakeDelete{
     private:
-        std::string cur_dir = fs::current_path().string();
+        std::string curDir = fs::current_path().string();
 
     public:
         void Make(std::string name){
@@ -46,7 +46,7 @@ class MakeDelete{
         
         void Delete(std::string name){
             bool exists = false;
-            if(login_successful){
+            if(LoginSuccess){
                 if(!fs::exists(name)){
                     std::cout << "File or Directory does not exists:" << name << std::endl;//
                 }
@@ -73,19 +73,17 @@ class MakeDelete{
             }
         }
 
-        void Rename(const std::string& cur_dir, std::string name, std::string new_name){
-            bool exists = false;
-
+        void Rename(std::string name, std::string newName){
             if(!fs::exists(name)){
                 std::cout << "File or Directory does not exists:" << name << std::endl;//
             }
 
-            std::string name_dir = fs::current_path().string() + "/" + name;
-            std::string newname_dir = fs::current_path().string() + "/" + new_name;
+            std::string nameDir = fs::current_path().string() + "/" + name;
+            std::string newnameDir = fs::current_path().string() + "/" + newName;
 
             try{
-                fs::rename(name_dir, newname_dir);
-                std::cout << "The File or directory has been renamed to:" << new_name << std::endl;//
+                fs::rename(nameDir, newnameDir);
+                std::cout << "The File or directory has been renamed to:" << newName << std::endl;//
             }
 
             catch(const fs::filesystem_error& e){
@@ -93,10 +91,10 @@ class MakeDelete{
             };
         }
 
-        void ListDir(const std::string& cur_dir){
+        void ListDir(const std::string& curDir){
             try{
-                std::cout << "Listing files and directories in: " << cur_dir << "\n";//
-                for(const auto& entry : fs::directory_iterator(cur_dir)){
+                std::cout << "Listing files and directories in: " << curDir << "\n";//
+                for(const auto& entry : fs::directory_iterator(curDir)){
                     std::cout << (entry.is_directory() ? "[DIR] " : "[FILE]")
                             << entry.path().filename().string() << std::endl;
                 }
@@ -107,16 +105,16 @@ class MakeDelete{
             }
         }
 
-        std::string ChangeDir(const std::string& cur_dir, std::string newpath){
+        std::string ChangeDir(const std::string& curDir, std::string newpath){
             std::string Delim = "\\";
             
             if(newpath.empty()){
                 std::cout << "Invalid Path" << std::endl;//
-                return cur_dir;
+                return curDir;
             }
             
             if(newpath == "//"){
-                int position = cur_dir.rfind(Delim);
+                int position = curDir.rfind(Delim);
 
                 std::string prepath = fs::current_path().string().erase(position);
                 fs::current_path(prepath);
@@ -130,7 +128,7 @@ class MakeDelete{
 
             catch(const std::exception& e){
                 std::cerr << "Error: " << e.what() << std::endl;//
-                return cur_dir;
+                return curDir;
             };
         }
 };

@@ -46,10 +46,10 @@ int main()
     std::unordered_map<std::string, def> commands = {
         {"lf", [&]() {if (!validateArgs(0, 0, "lf")) return; mdr.ListDir(cur_dir);}},
         {"cd", [&]() {if (!validateArgs(1, 1, "cd <path>")) return; cur_dir = mdr.ChangeDir(cur_dir, args[0]);}},
-        {"mk", [&]() {if (!validateArgs(2, 2, "mk <txt|folder> <name>")) return; mdr.Make(args[0]);}},
-        {"mkd", [&](){if (!validateArgs(2, 1, "mkd <name>")) return; mdr.Makedir(args[0]);}},
+        {"mk", [&]() {if (!validateArgs(1, 1, "mk <name>")) return; mdr.Make(args[0]);}},
+        {"mkd", [&](){if (!validateArgs(1, 1, "mkd <name>")) return; mdr.Makedir(args[0]);}},
         {"rm", [&]() {if (!validateArgs(1, 1, "rm <name>")) return; mdr.Delete(args[0]);}},
-        {"rnm", [&]() {if (!validateArgs(2, 2, "rnm <old-name> <new-name>")) return; mdr.Rename(cur_dir, args[0], args[1]);}},
+        {"rnm", [&]() {if (!validateArgs(2, 2, "rnm <old-name> <new-name>")) return; mdr.Rename(args[0], args[1]);}},
         {"help", [&]() {if (!validateArgs(0, 0, "help")) return; Help();}},
         {"rd", [&]() {if (!validateArgs(1, 1, "rd <path>")) return; rw.Read(args[0]);}},
         {"+usr", [&]() {if (!validateArgs(2, 2, "+usr <user> <pass>")) return; ua.ADDUSR(args[0], args[1]);}},
@@ -57,7 +57,7 @@ int main()
         {"lgn", [&]() {if (!validateArgs(2, 2, "lgn <user> <pass>")) return; ua.LOGN(args[0], args[1]);}},
         {"cls", [&]() {if (!validateArgs(0, 0, "cls")) return; std::cout << std::string(50, '\n');}},
         {"exit", [&]() {if (!validateArgs(0, 0, "exit")) return; std::cout << "Closing program.\n";running = false;}},
-        {"wr", [&]() {if (!validateArgs(2, 0, "wr <path> <text...>")) return;
+        {"wr", [&]() {if (!validateArgs(2, 2, "wr <path> <text...>")) return;
             std::string text = args[1];
             for (std::size_t i = 2; i < args.size(); ++i) {
                 text += " " + args[i];
