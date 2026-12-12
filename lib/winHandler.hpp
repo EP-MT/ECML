@@ -1,7 +1,10 @@
+#ifndef WIN_HANDLER_HPP
+#define WIN_HANDLER_HPP
+
 #include "winLib.hpp"
 
-#define WINDOW_WIDTH 400
-#define WINDOW_HEIGHT 600
+#define WINDOW_WIDTH 600
+#define WINDOW_HEIGHT 400
 class win{
     private:
         std::string charQ;
@@ -147,3 +150,5 @@ class win{
     private:
         std::vector<std::string> pendingCommands;
     };
+
+#endif
